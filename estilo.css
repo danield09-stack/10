@@ -1,0 +1,66 @@
+/* Variables de color */
+:root {
+  --background: rgb(0, 0, 0); /* Fondo negro */
+  --dark: rgb(155, 0, 255);   /* Morado para el borde */
+}
+
+/* Estilo global */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Contenedor centrado en toda la pantalla */
+.contenedor {
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh; /* Ocupa toda la altura visible */
+  width: 100vw;  /* Ocupa todo el ancho visible */
+}
+
+/* Caja con contorno morado */
+.box-liquid {
+  position: relative;
+  background: var(--background);
+  width: 300px;
+  height: 300px;
+  border: 5px solid var(--dark); /* Contorno morado */
+  border-radius: 10px; /* Opcional, para bordes más suaves */
+  overflow: hidden;
+}
+
+/* Imagen centrada dentro de la caja */
+.box-liquid::before {
+  content: url(img/the-mask-cash-register.gif);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Efecto líquido animado */
+.box-liquid::after {
+  content: "";
+  position: absolute;
+  background: var(--background);
+  height: 200%;
+  width: 200%;
+  bottom: -50%;
+  left: -50%;
+  border-radius: 40%;
+  animation: spin 18s ease-out infinite;
+}
+
+/* Animación del efecto */
+@keyframes spin {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-100%) rotate(-500deg);
+  }
+}
